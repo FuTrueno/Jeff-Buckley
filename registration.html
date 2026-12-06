@@ -1,82 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jeff Buckley — Listening Form</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <!-- Header and navigation -->
-  <header class="site-header">
-    <h1>Jeff Buckley Listening Form</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="information.html">Information</a>
-      <a href="registration.html">Listening Form</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeff Buckley Collective — Session Request Form</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <main>
-    <section class="intro">
-      <p class="eyebrow">Grace & Legacy</p>
-      <h2>Tell us about your listening interests</h2>
-      <p>Use this sample form to register for a fictional Jeff Buckley listening session. This is a front-end demonstration only; no information is stored.</p>
-    </section>
-
-    <form id="registration-form" action="#" method="post">
-      <!-- Account details -->
-      <fieldset>
-        <legend>Account Details</legend>
-        <label for="full-name">Full Name</label>
-        <input id="full-name" name="full_name" type="text" required>
-
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required>
-
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" minlength="8" required>
-
-        <label for="age">Age</label>
-        <input id="age" name="age" type="number" min="13" max="100">
-      </fieldset>
-
-      <!-- Listening preferences -->
-      <fieldset>
-        <legend>Session Preferences</legend>
-        <label for="preferred-date">Preferred Date</label>
-        <input id="preferred-date" name="preferred_date" type="date">
-
-        <p class="field-label">Preferred Session Type</p>
-        <label class="option"><input type="radio" name="session_type" value="album" required> Full album listening</label>
-        <label class="option"><input type="radio" name="session_type" value="songs"> Selected songs</label>
-
-        <p class="field-label">Topics of Interest</p>
-        <label class="option"><input type="checkbox" name="topics" value="grace"> Grace</label>
-        <label class="option"><input type="checkbox" name="topics" value="lyrics"> Lyrics and songwriting</label>
-        <label class="option"><input type="checkbox" name="topics" value="guitar"> Guitar and arrangements</label>
-
-        <label for="favorite-song">Favorite Song</label>
-        <select id="favorite-song" name="favorite_song" required>
-          <option value="">-- Select a song --</option>
-          <option value="grace">Grace</option>
-          <option value="last-goodbye">Last Goodbye</option>
-          <option value="lover">Lover, You Should've Come Over</option>
-          <option value="hallelujah">Hallelujah</option>
-          <option value="so-real">So Real</option>
-        </select>
-
-        <label for="comments">Additional Information</label>
-        <textarea id="comments" name="comments" maxlength="500" rows="6" placeholder="Tell us what you would like to explore..."></textarea>
-      </fieldset>
-
-      <div class="button-row">
-        <button type="submit">Submit</button>
-        <button type="reset">Reset</button>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <h1>Jeff Buckley Tribute &amp; Archive Collective</h1>
+          <p class="brand-subtitle">Listening Session &amp; Archive Request</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="planner.html">Booking &amp; Budget Planner</a>
+          <a href="registration.html" aria-current="page">Session Request Form</a>
+        </nav>
       </div>
-    </form>
-  </main>
+    </header>
 
-  <footer>Jeff Buckley — Grace & Legacy | Front-end demonstration</footer>
-</body>
+    <main id="main-content">
+      <div class="form-shell">
+        <section class="page-intro">
+          <h2>Request a Listening Session or Archive Pack</h2>
+          <p>
+            Submit your preferences below. All fields are validated in your browser before
+            displaying a confirmation summary. This front-end demonstration does not transmit
+            data to a server.
+          </p>
+        </section>
+
+        <form id="registration-form" action="#" method="post" novalidate>
+          <fieldset>
+            <legend>Listener Details</legend>
+
+            <div class="field-block">
+              <label for="full-name">Full Name</label>
+              <input
+                id="full-name"
+                name="full_name"
+                type="text"
+                placeholder="e.g. Ayesha Siddiqui"
+                autocomplete="name"
+                required
+              />
+              <p class="error-message" id="error-full-name" aria-live="polite"></p>
+            </div>
+
+            <div class="field-block">
+              <label for="email">Email Address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="listener@example.com"
+                autocomplete="email"
+                required
+              />
+              <p class="error-message" id="error-email" aria-live="polite"></p>
+            </div>
+
+            <div class="field-block">
+              <label for="age">Age (16 to 65)</label>
+              <input
+                id="age"
+                name="age"
+                type="number"
+                min="16"
+                max="65"
+                placeholder="Enter age between 16 and 65"
+                required
+              />
+              <p class="error-message" id="error-age" aria-live="polite"></p>
+            </div>
+
+            <div class="field-block">
+              <label for="preferred-date">Preferred Session Date</label>
+              <input
+                id="preferred-date"
+                name="preferred_date"
+                type="date"
+                required
+              />
+              <p class="error-message" id="error-preferred-date" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Archive &amp; Session Preferences</legend>
+
+            <div class="field-block">
+              <label for="session-focus">Favorite Era / Session Focus</label>
+              <select id="session-focus" name="session_focus" required>
+                <option value="">-- Select a session focus --</option>
+                <option value="Grace (1994) Full Studio Album">Grace (1994) Full Studio Album</option>
+                <option value="Live at Sin-e (1993) Coffeehouse Sets">Live at Sin-e (1993) Coffeehouse Sets</option>
+                <option value="Mystery White Boy Tour Recordings">Mystery White Boy Tour Recordings</option>
+                <option value="Sketches &amp; Four-Track Archive">Sketches &amp; Four-Track Archive</option>
+                <option value="Telecaster &amp; Open-Tuning Technique">Telecaster &amp; Open-Tuning Technique</option>
+              </select>
+              <p class="error-message" id="error-session-focus" aria-live="polite"></p>
+            </div>
+
+            <div class="field-block" role="group" aria-labelledby="attendance-group-label">
+              <span class="group-label" id="attendance-group-label">Attendance / Delivery Mode</span>
+              <div class="option-list">
+                <label class="option-item">
+                  <input type="radio" name="attendance_mode" value="In-Person Archive Listening Room" />
+                  In-Person Archive Listening Room
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="attendance_mode" value="Virtual Hi-Fi Stream Session" />
+                  Virtual Hi-Fi Stream Session
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="attendance_mode" value="Vinyl Pickup &amp; Curated Notes" />
+                  Vinyl Pickup &amp; Curated Notes
+                </label>
+              </div>
+              <p class="error-message" id="error-attendance-mode" aria-live="polite"></p>
+            </div>
+
+            <div class="field-block" role="group" aria-labelledby="interests-group-label">
+              <span class="group-label" id="interests-group-label">Topics of Interest (select at least 1)</span>
+              <div class="option-list">
+                <label class="option-item">
+                  <input type="checkbox" name="interests" value="Grace 180g Vinyl Listening" />
+                  Grace 180g Vinyl Listening
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="interests" value="Lyric &amp; Notebook Study" />
+                  Lyric &amp; Notebook Study
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="interests" value="Open-Tuning Guitar Workshop" />
+                  Open-Tuning Guitar Workshop
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="interests" value="Bootleg Tape Preservation" />
+                  Bootleg Tape Preservation
+                </label>
+              </div>
+              <p class="error-message" id="error-interests" aria-live="polite"></p>
+            </div>
+
+            <div class="field-block">
+              <label for="comments">Comments &amp; Track Requests (max 200 characters)</label>
+              <textarea
+                id="comments"
+                name="comments"
+                maxlength="200"
+                rows="4"
+                placeholder="Share songs, pressing questions, or workshop notes..."
+              ></textarea>
+              <p class="char-counter tabular-nums" id="comments-counter">0 / 200 characters</p>
+              <p class="error-message" id="error-comments" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <div class="button-row">
+            <button type="submit" class="btn-primary">Submit Request</button>
+            <button type="reset" class="btn-secondary">Reset Form</button>
+          </div>
+        </form>
+
+        <section
+          id="confirmation-box"
+          class="confirmation-box"
+          aria-live="polite"
+          hidden
+        >
+          <h3>Session Request Confirmed</h3>
+          <p>Your archive request passed all validation checks with the following details:</p>
+          <ul class="summary-list" id="confirmation-summary"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Jeff Buckley Tribute &amp; Archive Collective | Front-end validation demonstration
+      </p>
+    </footer>
+
+    <script src="registration.js"></script>
+  </body>
 </html>

@@ -1,29 +1,24 @@
-# Jeff Buckley — Grace & Legacy
+# Jeff Buckley Tribute & Archive Collective — Assignment #3
 
-## Assignment #2: Three-Page Website Using HTML and CSS
+## Technical Overview
 
-This project is a three-page Jeff Buckley themed website created for the Web Technologies assignment. It uses semantic HTML, multimedia, a table, a form, and all three required CSS methods.
+In this project, HTML, CSS, and JavaScript work together through the Document Object Model (DOM) to turn a static three-page tribute site into an interactive booking, quotation, and validation application. Semantic HTML defines the page structure—navigation links, catalogue containers, quotation rows, and labelled form controls—while [style.css](style.css) applies a unified charcoal-and-brass responsive layout. JavaScript reads user events (`click`, `input`, `change`, `submit`, and `reset`) through `addEventListener`, queries elements with `getElementById` and `querySelector`, and updates `.textContent`, `.classList`, and `.style` dynamically without reloading the browser.
 
-### What is CSS?
-CSS (Cascading Style Sheets) is a stylesheet language used to control the presentation of HTML documents. It separates presentation from document structure, making pages easier to style consistently and maintain. CSS can control colors, typography, spacing, borders, dimensions, layouts, and interactive states.
+All three JavaScript placement methods appear intentionally across the project. Inline JavaScript appears exactly once in [index.html](index.html) as the `onclick="alert(...)"` welcome button handler. Embedded JavaScript also lives in [index.html](index.html) inside a `<script>` block that reads `ARCHIVE_CATALOGUE` from [data.js](data.js) and computes the total catalogue count, lowest PKR price, and highest PKR price at runtime rather than hardcoding figures in HTML. External JavaScript powers the interactive pages and standalone console script: [data.js](data.js) holds the shared data, [planner.js](planner.js) drives filtering, plan management, quotation math, and budget checks on [planner.html](planner.html), [registration.js](registration.js) validates and summarizes [registration.html](registration.html), and [loop-practice.js](loop-practice.js) demonstrates a guarded `do...while` loop in Node.
 
-One rule used in this project is `input[type="email"] { border-left: 3px solid #b8a98d; }`. The selector is `input[type="email"]`, the property is `border-left`, and the value is `3px solid #b8a98d`.
+The core data structure in [data.js](data.js) is `ARCHIVE_CATALOGUE`, an array of 9 objects across `"Vinyl & Releases"`, `"Listening Sessions"`, and `"Workshops & Merch"`, each storing `id`, `name`, `category`, `price`, `capacity`, and `description`. In [planner.js](planner.js), `selectedPlan` maintains chosen line items with `quantity` properties. Key functions include `getFilteredCatalogue`, `addItemToPlan` (using `find()`, a `while` duplicate check, and `push()`), `removeItemFromPlan` (using `splice()`), `calculateQuotation` (using a `for` loop), and `parseBudgetInput`.
 
-### Three CSS methods
-Page 1 (`index.html`) uses **inline CSS**, where styles are written directly in HTML elements through the `style` attribute. Page 2 (`information.html`) uses **embedded CSS**, where rules are placed inside a `<style>` element in the document head. Page 3 (`registration.html`) uses **external CSS**, linking to `style.css`. External CSS is generally easier to maintain across multiple pages, while inline CSS has the narrowest scope.
+Parameters, return values, and local scope are illustrated cleanly in `calculateQuotation(planItems)`. It accepts `planItems` as a parameter, declares local variables (`subtotal`, `vinylUnits`, `discount`, `serviceCharge`, `vinylProtectionFee`, and `finalTotal`) scoped strictly inside the function, and returns an immutable summary object without mutating global DOM state.
 
-### CSS history
-CSS1 introduced the core stylesheet model and basic selectors and properties. CSS2 and CSS2.1 expanded layout, media handling, positioning, and other presentation capabilities. Modern CSS is developed as modular specifications, allowing newer features such as flexible layouts, responsive design, and more advanced selectors to evolve independently.
+Explicit numeric conversion prevents calculation and falsy bugs in both `parseBudgetInput` and `validateAge`. Because HTML inputs return strings and `Number("")` evaluates to `0`, `parseBudgetInput(rawText)` first trims whitespace and throws an error on empty strings before calling `Number(trimmed)`. This ensures `"0"` is accepted as a valid zero budget while `""`, `"-500"`, and `"abc"` are caught cleanly via `try...catch`.
 
-### Browser support
-Browser support matters because the same HTML and CSS should produce a usable result across different rendering engines. The website should be tested in **Google Chrome** and **Microsoft Edge** before submission, with any differences recorded after actual testing.
+With roll digit `R = 8`, the quotation applies a `13%` discount for three or more distinct items, a `PKR 260` service charge, and a custom **Archival Vinyl Protection Fee**: if total units from `"Vinyl & Releases"` reach `2` or more, a flat `PKR 350` insured packaging surcharge is added in Step 4.
 
-### Semantic HTML
-Examples of semantic HTML in this project include `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, and `<footer>`. A non-semantic example is `<div>`, which is used as a generic grouping container where no more meaningful semantic element is appropriate.
+One limitation of this front-end application is the absence of persistent storage or a backend database; refreshing the browser resets `selectedPlan` and submitted requests are displayed only as client-side summaries.
 
-### Submission/testing checklist
-- Validate all three HTML files with the W3C Markup Validation Service.
-- Test required form fields, invalid email input, and passwords shorter than eight characters.
-- Test navigation and media playback.
-- Test the site in Chrome and Edge and record differences.
-- Publish the completed folder through GitHub Pages.
+---
+
+## Assistance Declaration
+
+- **AI Assistance:** Used an AI coding assistant to structure and verify the HTML, CSS, JavaScript DOM logic, validation, and Markdown documentation.
+- **Verification:** All `R = 8` business rules, DOM states, and manual calculations were reviewed and tested directly in browser and Node.js.

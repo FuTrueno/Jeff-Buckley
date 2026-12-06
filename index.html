@@ -3,185 +3,200 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jeff Buckley — Grace & Legacy</title>
-    <style>
-      /* Embedded CSS: element selector */
-      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
-
-      h1,
-      h2,
-      h3 {
-        font-family: "Cormorant Garamond", serif;
-        font-weight: 600;
-      }
-      body {
-        margin: 0;
-        font-family: "Inter", sans-serif;
-        background: #151515;
-        color: #e9e9e9;
-        line-height: 1.6;
-      }
-      header {
-        background: #0b0b0b;
-        padding: 26px 8%;
-        border-bottom: 1px solid #444;
-      }
-      nav a {
-        color: #bdb5a7;
-        text-decoration: none;
-        margin-right: 22px;
-      }
-      nav a:hover {
-        color: #f1e9dc;
-      }
-      main {
-        max-width: 1050px;
-        margin: auto;
-        padding: 45px 8%;
-      }
-      h1,
-      h2 {
-        color: #f1e9dc;
-      }
-    </style>
+    <title>Jeff Buckley Tribute &amp; Archive Collective — Home</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body
-    style="
-      margin: 0;
-      font-family: Georgia, &quot;Times New Roman&quot;, serif;
-      background: #151515;
-      color: #eee;
-      line-height: 1.6;
-    "
-  >
-    <!-- Header and navigation -->
-    <header
-      style="
-        background: #0b0b0b;
-        padding: 28px 8%;
-        border-bottom: 1px solid #444;
-      "
-    >
-      <h1 style="margin: 0; letter-spacing: 2px; color: #f1e9dc">
-        Jeff Buckley
-      </h1>
-      <p style="margin: 4px 0 18px; color: #aaa">
-        Grace, music, and a lasting legacy
-      </p>
-      <nav>
-        <a
-          href="index.html"
-          style="color: #f1e9dc; margin-right: 22px; text-decoration: none"
-          >Home</a
-        >
-        <a
-          href="information.html"
-          style="color: #aaa; margin-right: 22px; text-decoration: none"
-          >Information</a
-        >
-        <a href="registration.html" style="color: #aaa; text-decoration: none"
-          >Listening Form</a
-        >
-      </nav>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <h1>Jeff Buckley Tribute &amp; Archive Collective</h1>
+          <p class="brand-subtitle">Grace, archival releases, and shared listening sessions</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="planner.html">Booking &amp; Budget Planner</a>
+          <a href="registration.html">Session Request Form</a>
+        </nav>
+      </div>
     </header>
 
-    <main style="max-width: 1050px; margin: auto; padding: 50px 8%">
-      <!-- Main introduction -->
-      <section
-        style="
-          display: flex;
-          gap: 42px;
-          align-items: center;
-          flex-wrap: wrap;
-          margin-bottom: 55px;
-        "
-      >
-        <div style="flex: 1; min-width: 280px">
-          <p
-            style="
-              color: #aaa;
-              text-transform: uppercase;
-              letter-spacing: 3px;
-              font-size: 13px;
-            "
-          >
-            Artist Profile
+    <main id="main-content">
+      <section class="hero-grid" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <h2 id="hero-heading">A voice and archive kept close.</h2>
+          <p>
+            The Jeff Buckley Tribute &amp; Archive Collective curates vinyl pressings,
+            intimate hi-fi listening rooms, and open-tuning guitar workshops inspired by
+            Buckley's 1994 album <em>Grace</em> and his 1993 Sin-e coffeehouse recordings.
           </p>
-          <h2
-            style="
-              font-size: 42px;
-              line-height: 1.1;
-              margin: 10px 0 18px;
-              color: #f5eee4;
-            "
-          >
-            A voice that still feels close.
-          </h2>
-          <p style="color: #ccc">
-            Jeff Buckley was an American singer, songwriter, and guitarist whose
-            work combined intimate songwriting with an unusually expressive
-            vocal style. His album <em>Grace</em> remains the central point of
-            his recorded legacy.
-          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="planner.html">Plan Archive &amp; Sessions</a>
+            <!-- Required single inline onclick welcome handler -->
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="alert('Welcome to the Jeff Buckley Tribute & Archive Collective. Use the Booking & Budget Planner to calculate PKR quotations or submit a Listening Request.')"
+            >
+              Collective Welcome Note
+            </button>
+          </div>
         </div>
-        <div style="flex: 0 1 360px">
+        <figure class="hero-portrait">
           <img
             src="images/Jeff_Buckley_grace.jpg"
             alt="Stylized monochrome portrait-inspired artwork representing Jeff Buckley and the Grace era"
-            style="
-              width: 100%;
-              display: block;
-              border: 1px solid #555;
-              box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-            "
           />
+        </figure>
+      </section>
+
+      <!-- Live stats populated dynamically from data.js via embedded script -->
+      <section class="stats-section" aria-labelledby="stats-heading">
+        <h2 id="stats-heading">Archive Catalogue Snapshot</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Available Catalogue Items</span>
+            <span class="stat-value tabular-nums" id="summary-total-items">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Lowest Item Price</span>
+            <span class="stat-value tabular-nums" id="summary-lowest-price">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Highest Item Price</span>
+            <span class="stat-value tabular-nums" id="summary-highest-price">—</span>
+          </div>
         </div>
       </section>
 
-      <!-- Required second section -->
-      <section
-        style="
-          background: #202020;
-          padding: 28px;
-          border-left: 3px solid #b8a98d;
-          margin-bottom: 40px;
-        "
-      >
-        <h2 style="margin-top: 0; color: #f1e9dc">The Grace Era</h2>
-        <p style="margin-bottom: 0; color: #c8c8c8">
-          Released in 1994, <em>Grace</em> introduced Buckley's distinctive
-          blend of alternative rock, folk, soul, and carefully arranged guitar
-          work. The record includes songs such as “Last Goodbye,” “Grace,” and
-          “Lover, You Should've Come Over.”
-        </p>
+      <section class="editorial-grid" aria-label="Story and listening previews">
+        <article class="panel">
+          <h2>The Story Behind Grace</h2>
+          <p>
+            Released in 1994, <em>Grace</em> remains Jeff Buckley's only completed studio
+            album during his lifetime. Moving between delicate acoustic passages, dynamic
+            Telecaster arrangements, and four-octave vocal phrasing, the record unites
+            original songwriting with deeply personal interpretations.
+          </p>
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>Song</th>
+                <th>Release</th>
+                <th>Archive Focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Grace</td>
+                <td>Grace (1994)</td>
+                <td>Original composition &amp; open-tuning arrangement</td>
+              </tr>
+              <tr>
+                <td>Last Goodbye</td>
+                <td>Grace (1994)</td>
+                <td>Alternative rock &amp; string-backed ballad</td>
+              </tr>
+              <tr>
+                <td>Lover, You Should've Come Over</td>
+                <td>Grace (1994)</td>
+                <td>Harmonium intro &amp; expressive vocal phrasing</td>
+              </tr>
+              <tr>
+                <td>Hallelujah</td>
+                <td>Grace (1994)</td>
+                <td>Solo electric guitar interpretation</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <aside class="panel" aria-labelledby="listening-room-heading">
+          <h2 id="listening-room-heading">Listening Room Excerpts</h2>
+          <p>
+            Preview two tracks from our collective's reference library before reserving a
+            hi-fi room or requesting a curated session.
+          </p>
+          <div class="audio-preview-list">
+            <div class="audio-item">
+              <p>Grace</p>
+              <audio controls preload="none">
+                <source src="audio/Grace.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-item">
+              <p>Lover, You Should've Come Over</p>
+              <audio controls preload="none">
+                <source src="audio/Lover, You Should've Come Over.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+            <div class="audio-item">
+              <p>Last Goodbye</p>
+              <audio controls preload="none">
+                <source src="audio/Last Goodbye.mp3" type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </div>
+          </div>
+        </aside>
       </section>
 
-      <!-- Required list of at least four items -->
-      <section>
-        <h2 style="color: #f1e9dc">Essential Listening</h2>
-        <ul style="padding-left: 24px; color: #ccc">
-          <li style="margin: 9px 0">Grace</li>
-          <li style="margin: 9px 0">Last Goodbye</li>
-          <li style="margin: 9px 0">Lover, You Should've Come Over</li>
-          <li style="margin: 9px 0">Hallelujah</li>
-          <li style="margin: 9px 0">So Real</li>
-        </ul>
+      <!-- Required visible notice about JavaScript requirement and offline contact -->
+      <section class="js-notice" aria-labelledby="js-notice-heading">
+        <h2 id="js-notice-heading">JavaScript &amp; Offline Booking Notice</h2>
+        <p>
+          Our interactive Booking &amp; Budget Planner and Session Request validation
+          require JavaScript enabled in your browser to calculate real-time PKR quotations,
+          apply collective discounts, and verify availability. If scripting is unavailable or
+          disabled on your device, please contact the collective directly at
+          <strong>archive@buckleycollective.example</strong> or visit the Lahore Listening Room
+          desk (Saturday–Thursday, 14:00–20:00) for manual booking assistance.
+        </p>
       </section>
     </main>
 
-    <footer
-      style="
-        background: #0b0b0b;
-        color: #999;
-        text-align: center;
-        padding: 22px;
-        border-top: 1px solid #333;
-      "
-    >
-      <p style="margin: 0">
-        Web Technologies — Assignment #2 | Jeff Buckley themed educational
-        project
+    <footer class="site-footer">
+      <p>
+        Jeff Buckley Tribute &amp; Archive Collective | Web Technologies Assignment #3
       </p>
     </footer>
+
+    <script src="data.js"></script>
+    <!-- Required embedded script calculating total records, lowest price, and highest price from data.js -->
+    <script>
+      (function renderHomeArchiveSummary() {
+        const totalEl = document.getElementById("summary-total-items");
+        const lowestEl = document.getElementById("summary-lowest-price");
+        const highestEl = document.getElementById("summary-highest-price");
+
+        if (!Array.isArray(ARCHIVE_CATALOGUE) || ARCHIVE_CATALOGUE.length === 0) {
+          totalEl.textContent = "0";
+          lowestEl.textContent = "PKR 0.00";
+          highestEl.textContent = "PKR 0.00";
+          return;
+        }
+
+        let lowestPrice = ARCHIVE_CATALOGUE[0].price;
+        let highestPrice = ARCHIVE_CATALOGUE[0].price;
+
+        for (let i = 1; i < ARCHIVE_CATALOGUE.length; i += 1) {
+          const itemPrice = Number(ARCHIVE_CATALOGUE[i].price);
+          if (itemPrice < lowestPrice) {
+            lowestPrice = itemPrice;
+          }
+          if (itemPrice > highestPrice) {
+            highestPrice = itemPrice;
+          }
+        }
+
+        totalEl.textContent = String(ARCHIVE_CATALOGUE.length);
+        lowestEl.textContent = "PKR " + lowestPrice.toFixed(2);
+        highestEl.textContent = "PKR " + highestPrice.toFixed(2);
+      })();
+    </script>
   </body>
 </html>

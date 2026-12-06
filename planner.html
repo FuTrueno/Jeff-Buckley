@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeff Buckley Collective — Booking &amp; Budget Planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <h1>Jeff Buckley Tribute &amp; Archive Collective</h1>
+          <p class="brand-subtitle">Interactive Booking &amp; Budget Planner</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="planner.html" aria-current="page">Booking &amp; Budget Planner</a>
+          <a href="registration.html">Session Request Form</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-intro">
+        <h2>Build Your Archive &amp; Session Plan</h2>
+        <p>
+          Filter vinyl releases, listening rooms, and tribute workshops below. Select 3 or more
+          distinct items to unlock the 13% collective discount. Plans with 2 or more Vinyl &amp;
+          Releases units include a flat PKR 350.00 Archival Vinyl Protection Fee.
+        </p>
+      </section>
+
+      <!-- Search and Category Filter Controls -->
+      <section class="panel filter-bar" aria-label="Catalogue filters">
+        <div class="filter-field">
+          <label for="search-input">Search by item name</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="e.g. Grace, Sin-e, Workshop..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="filter-field">
+          <label for="category-filter">Filter by category</label>
+          <select id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="Vinyl & Releases">Vinyl &amp; Releases</option>
+            <option value="Listening Sessions">Listening Sessions</option>
+            <option value="Workshops & Merch">Workshops &amp; Merch</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" id="reset-filters-btn" class="btn-secondary">
+            Reset Filters
+          </button>
+        </div>
+      </section>
+
+      <div class="planner-layout">
+        <!-- Catalogue Listing -->
+        <section id="catalogue-section" aria-labelledby="catalogue-heading">
+          <div class="section-head">
+            <h3 id="catalogue-heading">Archive Catalogue</h3>
+            <span class="count-note tabular-nums" id="catalogue-count">0 items shown</span>
+          </div>
+          <div class="catalogue-grid" id="catalogue-grid"></div>
+          <div class="empty-state" id="catalogue-empty" hidden>
+            No archive items match your current search and category filter. Try clearing the search
+            text or resetting filters.
+          </div>
+        </section>
+
+        <!-- Selected Plan + Quotation + Budget Checker -->
+        <aside class="plan-sidebar" aria-label="Selected plan and quotation">
+          <section class="panel" aria-labelledby="plan-heading">
+            <div class="section-head">
+              <h3 id="plan-heading">Your Selected Plan</h3>
+              <button type="button" id="clear-plan-btn" class="btn-danger btn-sm">
+                Clear Plan
+              </button>
+            </div>
+
+            <div
+              id="plan-feedback"
+              class="feedback-banner"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <div class="plan-list" id="plan-items"></div>
+            <div class="empty-state" id="plan-empty">
+              Your plan is empty. Add releases, listening rooms, or workshops from the catalogue.
+            </div>
+          </section>
+
+          <section class="panel" id="quotation-panel" aria-labelledby="quotation-heading">
+            <h3 id="quotation-heading">Quotation Breakdown</h3>
+
+            <div class="quote-rows">
+              <div class="quote-row is-muted">
+                <span>Distinct items selected</span>
+                <span class="tabular-nums" id="quote-distinct">0</span>
+              </div>
+              <div class="quote-row">
+                <span>Subtotal</span>
+                <span class="tabular-nums" id="quote-subtotal">PKR 0.00</span>
+              </div>
+              <div class="quote-row">
+                <span>Multi-item discount (13% on 3+ items)</span>
+                <span class="tabular-nums" id="quote-discount">PKR 0.00</span>
+              </div>
+              <div class="quote-row">
+                <span>Collective service charge</span>
+                <span class="tabular-nums" id="quote-service">PKR 0.00</span>
+              </div>
+              <div class="quote-row">
+                <span>Archival Vinyl Protection Fee (2+ vinyl units)</span>
+                <span class="tabular-nums" id="quote-vinyl-fee">PKR 0.00</span>
+              </div>
+              <div class="quote-row is-total">
+                <span>Final Total</span>
+                <span class="tabular-nums" id="quote-total">PKR 0.00</span>
+              </div>
+            </div>
+
+            <p class="rule-hint" id="quote-rule-hint">
+              Add items to calculate your quotation. Select 3 distinct items for the 13% discount.
+            </p>
+
+            <div class="budget-group">
+              <label for="budget-input">Your Budget (PKR)</label>
+              <div class="budget-input-row">
+                <input
+                  id="budget-input"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="Enter budget (e.g. 0 or 12000)"
+                  autocomplete="off"
+                />
+              </div>
+              <div
+                id="budget-status"
+                class="budget-status status-invalid"
+                role="status"
+                aria-live="polite"
+              >
+                Enter a numeric budget (0 or higher) to compare against your plan total.
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Jeff Buckley Tribute &amp; Archive Collective | Roll Number Last Digit R = 8
+      </p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="planner.js"></script>
+  </body>
+</html>
